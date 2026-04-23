@@ -1,0 +1,133 @@
+/* 1. ზოგადი ჰედერი */
+.Header {
+    background-color: #0d1117;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #30363d;
+}
+
+.headerContainer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo {
+    color: #00d4ff;
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+/* 2. ბურგერი - მობილურზე აუცილებლად უნდა ჩანდეს (flex) */
+.burger {
+    display: flex; 
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.item {
+    width: 25px;
+    height: 3px;
+    background-color: #fff;
+    transition: 0.3s;
+}
+
+/* 3. ნავბარი - მობილურზე თავიდან დამალულია და ჩამოდის ზემოდან */
+.links ul {
+    display: none; /* მობილურზე ესენი არ გვინდა */
+}
+
+/* 2. ბურგერი */
+.burger {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.item {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    transition: 0.3s;
+}
+
+/* 3. ნავბარი (ჩამოსაშლელი მენიუ) */
+.navBar {
+    display: none; /* თავიდან დამალულია */
+    background-color: #161b22;
+    width: 100%;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    padding: 20px 0;
+    z-index: 999;
+}
+
+/* მხოლოდ მაშინ გამოჩნდეს, როცა isOpen არის true */
+.navBar.active {
+    display: block;
+}
+
+.navBar ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 0;
+}
+
+.navBar a {
+    text-decoration: none;
+    color: white;
+    font-size: 1.2rem;
+}
+
+
+
+/* 4. ტაბლეტი და დესკტოპი (768px-დან ზემოთ) */
+@media (min-width: 768px) {
+.burger {
+        display: none;
+    }
+
+    /* მობილურის ჩამოსაშლელი მენიუ აღარ გვინდა */
+    .navBar {
+        display: none !important;
+    }
+
+    /* ლოგოს და ლინკების კონტეინერი */
+    .links {
+        display: flex;
+        align-items: center;
+    }
+
+    /* ლინკების სია ერთ ხაზზე */
+    .links ul {
+        display: flex; /* აი ეს აკლდა */
+        list-style: none;
+        gap: 30px;
+        margin: 0;
+        padding: 0;
+    }
+
+    .links a {
+        text-decoration: none;
+        color: #94a3b8;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+
+    .links a:hover, 
+    .links a[class*="active"] {
+        color: #00d4ff;
+    }
+}
